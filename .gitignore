@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Výstupy simulace
+output/*.png
+
+# IDE
+.vscode/
+.idea/
