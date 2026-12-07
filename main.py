@@ -1,4 +1,4 @@
-"""Vstupní bod aplikace Simulátor pěstování hub ve skleníku."""
+"""Vstupni bod aplikace simulator pestovani hub ve skleniku"""
 
 import argparse
 from pathlib import Path
@@ -12,10 +12,10 @@ from src.visualizer import (
 
 
 def choose_species_interactive() -> Mushroom:
-    """Interaktivní výběr druhu houby v terminálu."""
+    """Vyber druhu houby v terminalu"""
     species_map = get_available_species()
-    print("\nDostupné druhy hub k pěstování:")
-    for key, mushroom in species_map.items():
+    print("\nDostupné druhy hub k pěstování:") # \n pro zapis na novy radek
+    for key, mushroom in species_map.items(): # jako key je list od 1 do 4 pro vyber druhu pestlin
         print(f"  [{key}] {mushroom}")
 
     while True:
@@ -26,7 +26,7 @@ def choose_species_interactive() -> Mushroom:
 
 
 def ask_steps_interactive() -> int:
-    """Interaktivní zadání počtu časových kroků simulace."""
+    """Zadani poctu casovych kroku simulace."""
     while True:
         raw = input("Počet časových kroků simulace (výchozí 30): ").strip() or "30"
         if raw.isdigit() and int(raw) > 0:
@@ -35,7 +35,7 @@ def ask_steps_interactive() -> int:
 
 
 def parse_args() -> argparse.Namespace:
-    """Zpracuje volitelné argumenty příkazové řádky."""
+    """Zpracovani argumentu + prirazovani"""
     parser = argparse.ArgumentParser(
         description="Simulátor pěstování hub ve skleníku s automatickou regulací."
     )
@@ -84,7 +84,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
-    """Hlavní řídicí funkce programu."""
+    """Hlavni funkce programu."""
     args = parse_args()
     species_map = get_available_species()
 

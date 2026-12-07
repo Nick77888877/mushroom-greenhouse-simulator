@@ -1,15 +1,11 @@
-"""Abstraktní a konkrétní regulační zařízení demonstrující polymorfismus."""
+"""Abstraktni a konkretni regulacni zarizeni demonstrujici polymorfismus"""
 
 from abc import ABC, abstractmethod
 from src.environment import EnvironmentState, OptimalConditions
 
 
 class Regulator(ABC):
-    """Abstraktní rozhraní pro všechna regulační zařízení ve skleníku.
-
-    Díky polymorfismu může skleník pracovat se všemi zařízeními jednotně
-    přes metodu `regulate`, přičemž každé zařízení reaguje vlastním způsobem.
-    """
+    """ Diky polymorfismu muze sklenik pracovat se vsemi zarizenimi jednotne pres metodu regulate pricemz kazde zarizeni reaguje vlastnim zpusobem"""
 
     def __init__(self, name: str, max_power: float) -> None:
         self._name = name
@@ -18,36 +14,30 @@ class Regulator(ABC):
         self._current_intensity = 0.0  # Rozsah 0.0 až 1.0
 
     @property
-    def name(self) -> str:
-        """Název regulačního zařízení."""
+    def name(self) -> str: #Nazev zarizeni
         return self._name
 
     @property
-    def is_active(self) -> bool:
-        """Udává, zda je zařízení v aktuálním kroku aktivní."""
+    def is_active(self) -> bool: # Stav
         return self._is_active
 
     @property
-    def current_intensity(self) -> float:
-        """Aktuální výkon zařízení (0.0 = vypnuto, 1.0 = plný výkon)."""
+    def current_intensity(self) -> float: # Vykon 0 az 1
         return self._current_intensity
 
     @abstractmethod
     def regulate(self, env: EnvironmentState, target: OptimalConditions) -> str:
-        """Vyhodnotí stav prostředí vůči cílovým podmínkám a provede regulaci.
-
-        Vrací stručný popis provedené akce pro logování a vizualizaci.
-        """
+        """Vyhodnoti stav prostredi vuci cilovym podminkam a provede regulaci, vraci popis provedene akce"""
 
     def _deactivate(self) -> str:
-        """Uvede zařízení do pohotovostního stavu."""
+        """Uvede zarizeni do pohotovostniho stavu"""
         self._is_active = False
         self._current_intensity = 0.0
         return f"{self.name}: pohotovost"
 
 
 class Heater(Regulator):
-    """Topné těleso – zvyšuje teplotu ve skleníku, pokud klesne pod optimum."""
+    """Topne teleso – zvysuje teplotu ve skleníku, pokud klesne pod optimum"""
 
     def __init__(self, max_power: float = 2.5, deadband: float = 0.5) -> None:
         super().__init__(name="Topení", max_power=max_power)
@@ -58,7 +48,7 @@ class Heater(Regulator):
         if deficit <= self._deadband:
             return self._deactivate()
 
-        # Proporcionální řízení výkonu podle velikosti odchylky
+        # Proporcionalni rizeni vykonu podle velikosti odchylky
         intensity = min(1.0, deficit / 4.0)
         delta = self._max_power * intensity
         env.temperature += delta
@@ -69,8 +59,7 @@ class Heater(Regulator):
         return f"{self.name}: +{delta:.2f} °C ({int(intensity * 100)} %)"
 
 
-class Cooler(Regulator):
-    """Chladicí a ventilační jednotka – snižuje teplotu při přehřátí."""
+class Cooler(Regulator): #Chladici a ventilacni jednotka – snizuje teplotu pri prehrati
 
     def __init__(self, max_power: float = 2.5, deadband: float = 0.5) -> None:
         super().__init__(name="Chlazení", max_power=max_power)
@@ -91,8 +80,7 @@ class Cooler(Regulator):
         return f"{self.name}: -{delta:.2f} °C ({int(intensity * 100)} %)"
 
 
-class Humidifier(Regulator):
-    """Ultrazvukový zvlhčovač – zvyšuje relativní vlhkost vzduchu."""
+class Humidifier(Regulator): # Zvlhcovac – zvysuje relativni vlhkost vzduchu
 
     def __init__(self, max_power: float = 8.0, deadband: float = 1.5) -> None:
         super().__init__(name="Zvlhčovač", max_power=max_power)
@@ -113,8 +101,7 @@ class Humidifier(Regulator):
         return f"{self.name}: +{delta:.1f} % ({int(intensity * 100)} %)"
 
 
-class GrowLight(Regulator):
-    """Pěstební LED osvětlení se stíněním – udržuje cílovou intenzitu světla."""
+class GrowLight(Regulator): #Pestebni LED osvetleni se stinenim – udrzuje cilovou intenzitu svetla
 
     def __init__(self, max_power: float = 250.0, deadband: float = 25.0) -> None:
         super().__init__(name="Osvětlení", max_power=max_power)

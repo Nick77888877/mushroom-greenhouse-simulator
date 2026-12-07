@@ -1,18 +1,16 @@
-"""Textová vizualizace skleníku a generování grafů vývoje prostředí."""
+
 
 from pathlib import Path
 from src.greenhouse import Greenhouse, SimulationStepRecord
 
 
 def _progress_bar(percent: float, width: int = 20) -> str:
-    """Vytvoří textový ukazatel průběhu (progress bar)."""
     clamped = max(0.0, min(100.0, percent))
     filled = int(round((clamped / 100.0) * width))
     return f"[{'#' * filled}{'-' * (width - filled)}] {clamped:5.1f} %"
 
 
 def render_greenhouse_status(greenhouse: Greenhouse) -> str:
-    """Sestaví přehlednou ASCII vizualizaci aktuálního stavu skleníku."""
     env = greenhouse.environment
     opt = greenhouse.mushroom.optimal_conditions
     reg_status = " | ".join(
@@ -50,7 +48,6 @@ def render_greenhouse_status(greenhouse: Greenhouse) -> str:
 
 
 def render_history_table(history: list[SimulationStepRecord], max_rows: int = 12) -> str:
-    """Vrátí textovou tabulku vybraných kroků simulace."""
     if not history:
         return "Historie simulace je prázdná."
 
@@ -82,10 +79,6 @@ def plot_simulation_history(
     output_path: Path | str = Path("output/simulation_report.png"),
     show: bool = False,
 ) -> Path | None:
-    """Vykreslí grafy vývoje teploty, vlhkosti, světla a růstu hub v čase.
-
-    Pokud není knihovna matplotlib nainstalována, vypíše upozornění a vrátí None.
-    """
     history = greenhouse.history
     if not history:
         return None
