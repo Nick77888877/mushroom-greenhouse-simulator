@@ -1,4 +1,4 @@
-"""Jednotkové testy pro senzory a polymorfní regulační zařízení."""
+
 
 import unittest
 from src.environment import EnvironmentState, OptimalConditions
@@ -6,8 +6,7 @@ from src.regulators import Cooler, GrowLight, Heater, Humidifier, Regulator
 from src.sensors import HumiditySensor, LightSensor, Sensor, TemperatureSensor
 
 
-class TestSensorsAndRegulators(unittest.TestCase):
-    """Testuje čtení senzorů a polymorfní chování regulátorů."""
+class TestSensorsAndRegulators(unittest.TestCase): #Testuje cteni senzoru a polymorfismus regulatoru
 
     def test_sensors_read_exact_values_without_noise(self) -> None:
         env = EnvironmentState(temperature=21.5, humidity=78.0, light=450.0)

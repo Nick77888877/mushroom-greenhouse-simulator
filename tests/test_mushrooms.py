@@ -1,4 +1,4 @@
-"""Jednotkové testy pro hierarchii tříd hub a vyhodnocení prostředí."""
+
 
 import unittest
 from src.environment import EnvironmentState
@@ -12,11 +12,10 @@ from src.mushrooms import (
 )
 
 
-class TestMushrooms(unittest.TestCase):
-    """Testuje abstrakci, dědičnost a vyhodnocení podmínek u hub."""
+class TestMushrooms(unittest.TestCase): #Testuje abstrakci, dědičnost a vyhodnocení podmínek u hub
 
     def test_mushroom_is_abstract(self) -> None:
-        with self.assertRaises(TypeError):
+        with self.assertRaises(TypeError): # overuje ze kod vyhodi ocekovanou chybu (tady jde o to ze bych nemel byt schopen vytvorit mushroom naprimo)
             Mushroom("Test", "Testus", 1.0, 1.0)  # type: ignore[abstract]
 
     def test_all_species_inherit_from_mushroom(self) -> None:
@@ -24,7 +23,7 @@ class TestMushrooms(unittest.TestCase):
         self.assertEqual(len(list(species)), 4)
         for mushroom in species:
             self.assertIsInstance(mushroom, Mushroom)
-            self.assertTrue(mushroom.get_cultivation_tip())
+            self.assertTrue(mushroom.get_cultivation_tip()) # kontroluje zda li vyraz pravdivy
 
     def test_optimal_environment_returns_perfect_score(self) -> None:
         for mushroom in (OysterMushroom(), Shiitake(), Champignon(), LionsMane()):
@@ -39,7 +38,7 @@ class TestMushrooms(unittest.TestCase):
     def test_extreme_environment_reduces_score(self) -> None:
         shiitake = Shiitake()
         bad_env = EnvironmentState(temperature=42.0, humidity=15.0, light=3000.0)
-        self.assertLess(shiitake.evaluate_environment(bad_env), 0.2)
+        self.assertLess(shiitake.evaluate_environment(bad_env), 0.2) # mensi nez ocekovana
 
     def test_growth_stages(self) -> None:
         oyster = OysterMushroom()
